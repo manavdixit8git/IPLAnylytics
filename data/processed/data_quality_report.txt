@@ -1,0 +1,22 @@
+IPL CRICKET ANALYTICS - DATA QUALITY REPORT
+=======================================================
+Raw matches rows        : 1,095
+Cleaned matches rows    : 1,095
+Raw deliveries rows     : 260,920
+Cleaned deliveries rows : 260,920
+Date coverage           : 2008-04-18 to 2024-05-26
+Seasons covered         : 2008 to 2024 (17 seasons)
+
+QUALITY CHECKS:
+- Orphan deliveries (missing match_id) : 0
+- Invalid over/ball rows flagged       : 0
+- Runs arithmetic mismatches           : 0
+- Super over matches flagged           : 14
+- Super over deliveries flagged        : 161
+
+RULES APPLIED:
+- Super overs (inning >= 3) are flagged with is_super_over=1 and EXCLUDED from main career totals.
+- Missing city values for Dubai/Sharjah stadiums were filled accurately from venue names.
+- Missing winner/player_of_match values correspond to 5 'no result' matches and were labeled explicitly.
+- Franchise renames/typos are mapped in team_name_mapping.csv while raw team columns are preserved.
+- Retired hurt is NOT counted as a dismissal; run outs & retired out are NOT credited to bowlers.

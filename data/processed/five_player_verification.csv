@@ -1,0 +1,6 @@
+player_name,innings_bat,not_outs,dismissals,runs,balls_faced,batting_average,strike_rate,fours,sixes,highest_score,innings_bowl,overs_notation,runs_conceded,wickets,bowling_economy,bowling_average,bowling_strike_rate
+DA Warner,184,22,162,6565,4697,40.52,139.77,663,236,126,1.0,0.1,2.0,0.0,12.0,,
+JJ Bumrah,27,20,7,68,78,9.71,87.18,5,1,16,133.0,508.5,3715.0,165.0,7.3,22.52,18.5
+MS Dhoni,228,94,134,5243,3812,39.13,137.54,363,252,84,,,,,,,
+RG Sharma,252,29,223,6628,5054,29.72,131.14,599,281,109,32.0,56.3,453.0,15.0,8.02,30.2,22.6
+V Kohli,244,37,207,8004,6065,38.67,131.97,706,273,113,26.0,41.5,368.0,4.0,8.8,92.0,62.75

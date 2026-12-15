@@ -1,0 +1,360 @@
+/* ==========================================================================
+   IPL Cricket Performance Dashboard - Student Analytics Theme
+   Clean, flat, readable design: light grey background, dark navy headings,
+   subtle blue accent, Segoe UI typography, no gradients/neon/shadows.
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #24303f;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.page-wrapper {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 20px 24px 36px;
+}
+
+/* Header & Navigation */
+.top-header {
+  background-color: #ffffff;
+  border: 1px solid #d9e0e8;
+  padding: 18px 24px 0;
+  margin-bottom: 16px;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+}
+
+.header-title h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1b365d;
+  letter-spacing: -0.2px;
+}
+
+.header-subtitle {
+  font-size: 13px;
+  color: #5b6878;
+  margin-top: 2px;
+}
+
+.data-scope-note {
+  font-size: 12px;
+  color: #4a5568;
+  background-color: #f4f6f9;
+  border: 1px solid #d9e0e8;
+  padding: 6px 10px;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 4px;
+  border-top: 1px solid #e6ebf1;
+  padding-top: 8px;
+}
+
+.nav-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4a5568;
+  cursor: pointer;
+}
+
+.nav-tab:hover {
+  color: #1b365d;
+}
+
+.nav-tab.active {
+  color: #1b365d;
+  border-bottom-color: #2b6cb0;
+}
+
+/* Filter Bar */
+.filter-bar {
+  background-color: #ffffff;
+  border: 1px solid #d9e0e8;
+  padding: 14px 20px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 210px;
+}
+
+.filter-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1b365d;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.filter-group select {
+  font-family: inherit;
+  font-size: 14px;
+  color: #24303f;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  padding: 7px 10px;
+  height: 36px;
+}
+
+.filter-group select:focus {
+  outline: none;
+  border-color: #2b6cb0;
+}
+
+.reset-btn {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1b365d;
+  background-color: #f4f6f9;
+  border: 1px solid #cbd5e1;
+  padding: 0 14px;
+  height: 36px;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  background-color: #e9eef5;
+}
+
+.active-filter-summary {
+  margin-left: auto;
+  font-size: 13px;
+  color: #5b6878;
+  padding-bottom: 6px;
+}
+
+/* Page Sections */
+.dashboard-page {
+  display: none;
+}
+
+.dashboard-page.active {
+  display: block;
+}
+
+/* Rectangular KPI Cards */
+.kpi-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.kpi-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.kpi-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  background-color: #ffffff;
+  border: 1px solid #d9e0e8;
+  border-top: 3px solid #2b6cb0;
+  padding: 14px 16px;
+}
+
+.kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5b6878;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 6px;
+}
+
+.kpi-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1b365d;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.kpi-value-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1b365d;
+  line-height: 1.25;
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: #5b6878;
+  margin-top: 5px;
+}
+
+/* Charts & Tables Panels */
+.charts-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.panel {
+  background-color: #ffffff;
+  border: 1px solid #d9e0e8;
+  padding: 18px 20px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e6ebf1;
+}
+
+.panel-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1b365d;
+}
+
+.panel-note {
+  font-size: 12px;
+  color: #5b6878;
+}
+
+.chart-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.chart-container svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.empty-message {
+  padding: 32px 16px;
+  text-align: center;
+  color: #5b6878;
+  font-size: 13px;
+  background-color: #fafbfc;
+  border: 1px dashed #d9e0e8;
+}
+
+/* Clean Data Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table.data-table th {
+  background-color: #f4f6f9;
+  color: #1b365d;
+  font-weight: 700;
+  text-align: left;
+  padding: 9px 10px;
+  border-top: 1px solid #d9e0e8;
+  border-bottom: 2px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+table.data-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e6ebf1;
+  color: #24303f;
+  white-space: nowrap;
+}
+
+table.data-table th.num,
+table.data-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+table.data-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+table.data-table tbody tr.highlight-row {
+  background-color: #ebf3fc;
+  font-weight: 600;
+}
+
+/* Footer */
+.page-footer {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid #d9e0e8;
+  font-size: 12px;
+  color: #5b6878;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 960px) {
+  .kpi-grid-5,
+  .kpi-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .charts-row,
+  .kpi-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .kpi-grid-5,
+  .kpi-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .page-wrapper {
+    padding: 12px;
+  }
+}

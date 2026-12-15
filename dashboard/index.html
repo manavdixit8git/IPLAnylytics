@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPL Player Performance Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- Header and 3-Page Navigation -->
+    <header class="top-header">
+      <div class="header-row">
+        <div class="header-title">
+          <h1>IPL Player Performance Dashboard</h1>
+          <p class="header-subtitle">Historical Cricket Analytics (2008 &ndash; 2024) &bull; Python, SQL &amp; Interactive Reporting</p>
+        </div>
+        <div class="data-scope-note" id="dataScopeNote">
+          Main innings only (super overs excluded)
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Dashboard Pages">
+        <button class="nav-tab active" data-page="overview">Overview</button>
+        <button class="nav-tab" data-page="batting">Batting Performance</button>
+        <button class="nav-tab" data-page="bowling">Bowling Performance</button>
+      </nav>
+    </header>
+
+    <!-- Simple Season and Player Filters -->
+    <section class="filter-bar" aria-label="Dashboard Filters">
+      <div class="filter-group">
+        <label for="seasonFilter">Season</label>
+        <select id="seasonFilter"></select>
+      </div>
+
+      <div class="filter-group">
+        <label for="playerFilter">Player</label>
+        <select id="playerFilter"></select>
+      </div>
+
+      <button type="button" class="reset-btn" id="resetFiltersBtn">Reset Filters</button>
+
+      <div class="active-filter-summary" id="activeFilterSummary">
+        Showing: All Seasons &bull; All Players
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 1: OVERVIEW
+         ===================================================================== -->
+    <main id="page-overview" class="dashboard-page active">
+      <section class="kpi-grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Matches</div>
+          <div class="kpi-value" id="ovMatches">-</div>
+          <div class="kpi-sub" id="ovMatchesSub">Across selected scope</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Seasons</div>
+          <div class="kpi-value" id="ovSeasons">-</div>
+          <div class="kpi-sub" id="ovSeasonsSub">2008 &ndash; 2024</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Runs</div>
+          <div class="kpi-value" id="ovRuns">-</div>
+          <div class="kpi-sub" id="ovRunsSub">Boundaries: -</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Wickets</div>
+          <div class="kpi-value" id="ovWickets">-</div>
+          <div class="kpi-sub" id="ovWicketsSub">Includes all dismissals</div>
+        </div>
+      </section>
+
+      <section class="kpi-grid-2">
+        <div class="kpi-card">
+          <div class="kpi-label">Top Run Scorer</div>
+          <div class="kpi-value-text" id="ovTopBatter">-</div>
+          <div class="kpi-sub" id="ovTopBatterSub">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Top Wicket Taker</div>
+          <div class="kpi-value-text" id="ovTopBowler">-</div>
+          <div class="kpi-sub" id="ovTopBowlerSub">-</div>
+        </div>
+      </section>
+
+      <section class="charts-row">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title" id="ovTrendTitle">Runs Scored by Season</h2>
+            <span class="panel-note">Line chart</span>
+          </div>
+          <div class="chart-container" id="ovRunsTrendChart"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title" id="ovTeamBarTitle">Top Teams by Match Wins</h2>
+            <span class="panel-note">Standardized franchises</span>
+          </div>
+          <div class="chart-container" id="ovTeamWinsChart"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title" id="ovTableTitle">Season Summary</h2>
+          <span class="panel-note">Matches, runs, wickets, and boundaries per season</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="ovSeasonTable"></table>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         PAGE 2: BATTING PERFORMANCE
+         ===================================================================== -->
+    <main id="page-batting" class="dashboard-page">
+      <section class="kpi-grid-5">
+        <div class="kpi-card">
+          <div class="kpi-label">Runs Scored</div>
+          <div class="kpi-value" id="batRuns">-</div>
+          <div class="kpi-sub" id="batRunsSub">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Innings</div>
+          <div class="kpi-value" id="batInnings">-</div>
+          <div class="kpi-sub" id="batInningsSub">Not outs: -</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Batting Average</div>
+          <div class="kpi-value" id="batAvg">-</div>
+          <div class="kpi-sub">Runs / dismissals</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Strike Rate</div>
+          <div class="kpi-value" id="batSR">-</div>
+          <div class="kpi-sub">Runs / 100 balls</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Highest Score</div>
+          <div class="kpi-value" id="batHS">-</div>
+          <div class="kpi-sub" id="batHSSub">4s / 6s: -</div>
+        </div>
+      </section>
+
+      <section class="charts-row">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title" id="batBarTitle">Top 10 Run Scorers</h2>
+            <span class="panel-note">Bar chart</span>
+          </div>
+          <div class="chart-container" id="batTopBarChart"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title" id="batTrendTitle">Batting Runs by Season</h2>
+            <span class="panel-note">Line chart</span>
+          </div>
+          <div class="chart-container" id="batTrendChart"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title" id="batTableTitle">Batting Leaderboard (Top 20)</h2>
+          <span class="panel-note">Ranked using SQL RANK() tie rules (equal runs share rank)</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="batTable"></table>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         PAGE 3: BOWLING PERFORMANCE
+         ===================================================================== -->
+    <main id="page-bowling" class="dashboard-page">
+      <section class="kpi-grid-5">
+        <div class="kpi-card">
+          <div class="kpi-label">Wickets</div>
+          <div class="kpi-value" id="bowlWickets">-</div>
+          <div class="kpi-sub">Bowler-credited only</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Overs Bowled</div>
+          <div class="kpi-value" id="bowlOvers">-</div>
+          <div class="kpi-sub" id="bowlOversSub">Legal balls: -</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Economy Rate</div>
+          <div class="kpi-value" id="bowlEcon">-</div>
+          <div class="kpi-sub">Runs per over</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Bowling Average</div>
+          <div class="kpi-value" id="bowlAvg">-</div>
+          <div class="kpi-sub">Runs per wicket</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Bowling Strike Rate</div>
+          <div class="kpi-value" id="bowlSR">-</div>
+          <div class="kpi-sub">Balls per wicket</div>
+        </div>
+      </section>
+
+      <section class="charts-row">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title" id="bowlBarTitle">Top 10 Wicket Takers</h2>
+            <span class="panel-note">Bar chart</span>
+          </div>
+          <div class="chart-container" id="bowlTopBarChart"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title" id="bowlTrendTitle">Bowling Wickets by Season</h2>
+            <span class="panel-note">Line chart</span>
+          </div>
+          <div class="chart-container" id="bowlTrendChart"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title" id="bowlTableTitle">Bowling Leaderboard (Top 20)</h2>
+          <span class="panel-note">Ranked using SQL RANK() tie rules (equal wickets share rank)</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="bowlTable"></table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Data Coverage: IPL Seasons 2008 &ndash; 2024 (1,095 matches) &bull; Super overs excluded from career totals</span>
+      <span>Cricket Rules: Batting Avg = Runs / Dismissals &bull; Bowling Wickets exclude Run-outs</span>
+    </footer>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
