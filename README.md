@@ -112,4 +112,5 @@ If you ever replace `data/raw/matches.csv` and `data/raw/deliveries.csv` with a 
 - [Project Report & Viva Guide](docs/PROJECT_REPORT.md)
 - [Power BI Desktop Setup Guide](powerbi/POWER_BI_SETUP_GUIDE.md)
 
-**GitHub Repository:** https://github.com/manavdixit8git/IPLAnylytics
+**GitHub Repository:** https://github.com/manavdixit8git/IPLAnylytics  
+**Live Deployed Dashboard:** https://ipl-anylytics.vercel.app
