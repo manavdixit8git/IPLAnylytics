@@ -1,0 +1,5 @@
+services:
+  - type: web
+    name: ipl-performance-dashboard
+    runtime: static
+    staticPublishPath: ./dashboard
